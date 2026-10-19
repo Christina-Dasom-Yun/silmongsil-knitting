@@ -2,17 +2,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import Header from './components/Header';
 import MemberCard from './components/MemberCard';
-import MeetingAttendance from './components/MeetingAttendance';
-import AdminMeetingStats from './components/AdminMeetingStats';
-import PlaceList from './components/PlaceList';
 import HamtteuCalendar from './components/HamtteuCalendar';
 import ArchiveGallery from './components/ArchiveGallery';
-import TipBoard from './components/TipBoard';
 import UserSelectionModal from './components/UserSelectionModal';
 import TopTabBar from './components/TopTabBar';
 import { useMembers } from './hooks/useMembers';
-import { useLocations } from './hooks/useLocations';
-import { useTips } from './hooks/useTips';
 import { usePhotos } from './hooks/usePhotos';
 import { useMemoryPhotos } from './hooks/useMemoryPhotos';
 import { useHamtteu } from './hooks/useHamtteu';
@@ -22,12 +16,10 @@ import { useUser } from './contexts/UserContext';
 function App() {
   // Firebase hooks
   const { members, loading: membersLoading, updateMember } = useMembers();
-  const { locations, addLocation, deleteLocation, updateLocation } = useLocations();
   const { photos, uploading, uploadPhoto, deletePhoto, updatePhoto } = usePhotos();
   const { memoryPhotos, uploading: memoryUploading, uploadMemoryPhoto, deleteMemoryPhoto } = useMemoryPhotos();
   const { hamtteus, addHamtteu, updateHamtteu, deleteHamtteu } = useHamtteu();
   const { wishlist, addWish, updateWish, deleteWish, toggleLike } = useWishlist();
-  const { tips, addTip, updateTip, deleteTip } = useTips();
 
   // User context
   const { currentUserId, selectUser, isLoading: userLoading } = useUser();
@@ -37,7 +29,7 @@ function App() {
     const saved = localStorage.getItem('silmongsil_active_tab');
     const migrationMap = { records: 'plans', meeting: 'attendance' };
     const migrated = migrationMap[saved] || saved;
-    const validTabs = ['plans', 'attendance', 'location', 'hamtteu', 'gallery', 'tips'];
+    const validTabs = ['plans', 'hamtteu', 'gallery'];
     return validTabs.includes(migrated) ? migrated : 'plans';
   });
 
@@ -73,7 +65,7 @@ function App() {
             <main className="max-w-7xl mx-auto px-6 md:px-12 py-8">
               <div className="text-center mb-8">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3 font-gowun">
-                  2026 뜨케쥴 🎨
+                  실몽실 뜨케줄 🎨
                 </h2>
               </div>
               {membersLoading ? (
@@ -102,60 +94,6 @@ function App() {
                   ))}
                 </div>
               )}
-            </main>
-          </motion.div>
-        );
-
-      case 'attendance':
-        return (
-          <motion.div
-            key="attendance"
-            variants={tabVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.3 }}
-          >
-            <main className="max-w-7xl mx-auto px-6 md:px-12 py-8">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3 font-gowun">
-                  모임 출석체크 ✓
-                </h2>
-                <p className="text-sm text-gray-600">오늘의 모임에 참석했나요?</p>
-              </div>
-              <MeetingAttendance />
-              <div className="mt-8">
-                <AdminMeetingStats />
-              </div>
-            </main>
-          </motion.div>
-        );
-
-      case 'location':
-        return (
-          <motion.div
-            key="location"
-            variants={tabVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.3 }}
-          >
-            <main className="max-w-7xl mx-auto px-6 md:px-12 py-8">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3 font-gowun">
-                  같이가쟈
-                </h2>
-                <p className="text-sm text-gray-600">가고 싶은 곳을 공유하고 ♥ 눌러주세요</p>
-              </div>
-              <PlaceList
-                locations={locations}
-                onAddLocation={addLocation}
-                onDeleteLocation={deleteLocation}
-                onUpdateLocation={updateLocation}
-                currentUserId={currentUserId}
-                members={members}
-              />
             </main>
           </motion.div>
         );
@@ -206,27 +144,6 @@ function App() {
               memoryUploading={memoryUploading}
               onUploadMemoryPhoto={uploadMemoryPhoto}
               onDeleteMemoryPhoto={deleteMemoryPhoto}
-              currentUserId={currentUserId}
-              members={members}
-            />
-          </motion.div>
-        );
-
-      case 'tips':
-        return (
-          <motion.div
-            key="tips"
-            variants={tabVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.3 }}
-          >
-            <TipBoard
-              tips={tips}
-              onAddTip={addTip}
-              onUpdateTip={updateTip}
-              onDeleteTip={deleteTip}
               currentUserId={currentUserId}
               members={members}
             />
