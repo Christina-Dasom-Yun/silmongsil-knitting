@@ -42,7 +42,7 @@
 - **Tailwind CSS**: 스타일링
 - **Framer Motion**: 애니메이션
 - **Firebase**: 실시간 데이터베이스 및 스토리지
-  - Firestore: 멤버, 장소 데이터 저장
+  - Firestore: 멤버 데이터 저장
   - Storage: 사진 업로드 및 저장
 
 ## 설치 및 실행
@@ -101,7 +101,6 @@ src/
 │   └── config.js                  # Firebase 설정
 ├── hooks/
 │   ├── useMembers.js              # 멤버 데이터 CRUD
-│   ├── useLocations.js            # 장소 데이터 CRUD
 │   └── usePhotos.js               # 사진 업로드/삭제
 ├── data/
 │   └── mockData.js                # Mock 데이터 (참고용)
@@ -148,7 +147,6 @@ Firebase Console에서 직접 데이터를 추가하거나, 각 멤버 카드의
 - [x] Firebase Firestore 연동 (실시간 데이터 저장)
 - [x] Firebase Storage 연동 (사진 업로드)
 - [x] 멤버 카드 편집 기능
-- [x] 장소 추가/삭제 기능
 - [x] 사진 업로드/삭제 기능
 - [x] 실시간 데이터 동기화
 

@@ -61,11 +61,6 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
-    // 장소 컬렉션: 모두 읽기/쓰기 가능
-    match /locations/{locationId} {
-      allow read, write: if true;
-    }
-
     // 사진 컬렉션: 모두 읽기/쓰기 가능
     match /photos/{photoId} {
       allow read, write: if true;
@@ -117,17 +112,6 @@ service firebase.storage {
   "goal": "string",           // 올해의 목표
   "createdAt": "timestamp",   // 생성 시간
   "updatedAt": "timestamp"    // 수정 시간 (선택)
-}
-```
-
-### Locations 컬렉션
-
-```javascript
-{
-  "name": "string",           // 장소 이름
-  "lat": "number",            // 위도
-  "lng": "number",            // 경도
-  "createdAt": "timestamp"    // 생성 시간
 }
 ```
 
