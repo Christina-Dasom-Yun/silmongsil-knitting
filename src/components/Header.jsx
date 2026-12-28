@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { useUser } from '../contexts/UserContext';
 import { useMembers } from '../hooks/useMembers';
 import { isAdmin } from '../utils/adminUtils';
+import { doodles } from '../utils/doodles';
+import { Doodle } from './NoteUI';
 
 const Header = () => {
   const [groupName, setGroupName] = useState('실몽실 뜨개모임');
@@ -22,58 +24,48 @@ const Header = () => {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="w-full py-8 px-6 md:px-12"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="w-full"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
-          {/* 왼쪽: 타이틀 */}
-          <div className="text-center md:text-left">
+      <div className="max-w-[1208px] mx-auto px-6 md:px-9 pt-7 pb-4 md:pt-8 md:pb-5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-5 min-w-0">
+          <Doodle src={doodles.ball} className="hidden md:block w-24" />
+          <div className="min-w-0">
             {isEditing ? (
               <input
                 type="text"
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
                 onBlur={() => setIsEditing(false)}
-                className="text-3xl md:text-4xl font-bold bg-white/70 backdrop-blur-sm px-6 py-3 rounded-2xl border-0 focus:outline-none focus:ring-2 focus:ring-indie-pink/50 shadow-lg text-gray-800 transition-all font-gowun"
+                aria-label="모임 이름"
+                className="field font-jua text-2xl md:text-4xl"
                 autoFocus
               />
             ) : (
               <h1
                 onClick={() => setIsEditing(true)}
-                className="text-3xl md:text-4xl font-bold cursor-pointer hover:text-indie-pink transition-colors font-gowun"
+                className="font-jua text-[28px] md:text-[38px] leading-tight cursor-pointer hover:text-rose-ink transition-colors"
               >
                 {groupName}
               </h1>
             )}
-            <p className="text-sm text-gray-600 mt-2">뜨친자들 안녕?</p>
+            <p className="text-sm md:text-base text-ink-soft mt-1">뜨친자들 안녕?</p>
+            {currentMember && (
+              <button onClick={handleChangeUser} className="md:hidden min-h-[44px] text-sm text-ink-soft">
+                {currentMember.name}님{isUserAdmin && ' (관리자)'} · <span className="underline underline-offset-4">변경</span>
+              </button>
+            )}
           </div>
-
-          {/* 우측: Current User Info */}
-          {currentMember && (
-            <div className="bg-white/80 backdrop-blur-sm px-6 py-4 rounded-3xl card-shadow">
-              <div className="flex items-center gap-4">
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">현재 사용자</p>
-                  <div className="flex items-center gap-2">
-                    <p className="text-lg font-bold text-indie-black">{currentMember.name}</p>
-                    {isUserAdmin && (
-                      <span className="text-xl" title="관리자">👑</span>
-                    )}
-                  </div>
-                </div>
-                <button
-                  onClick={handleChangeUser}
-                  className="text-xs text-gray-600 hover:text-indie-pink transition-colors underline"
-                >
-                  변경
-                </button>
-              </div>
-            </div>
-          )}
         </div>
+
+        <Doodle src={doodles.ball} className="md:hidden w-[84px]" />
+        {currentMember && (
+          <button onClick={handleChangeUser} className="hidden md:block min-h-[44px] text-[15px] text-ink-soft hover:text-rose-ink flex-shrink-0">
+            {currentMember.name}님{isUserAdmin && ' (관리자)'} · <span className="underline underline-offset-4">변경</span>
+          </button>
+        )}
       </div>
     </motion.header>
   );

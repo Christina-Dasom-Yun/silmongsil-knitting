@@ -1,36 +1,11 @@
-import { motion } from 'framer-motion';
+const TABS = [
+  { id: 'plans', label: '뜨케줄', color: 'bg-[#F8C9C8]' },
+  { id: 'hamtteu', label: '함뜨', color: 'bg-[#EAD3B5]' },
+  { id: 'gallery', label: '갤러리', color: 'bg-[#D5E0CB]' },
+];
 
+// 노트에 붙은 색인 탭
 const TopTabBar = ({ activeTab, onTabChange }) => {
-  const tabs = [
-    {
-      id: 'plans',
-      label: '뜨케줄',
-      icon: (
-        <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      )
-    },
-    {
-      id: 'hamtteu',
-      label: '함뜨',
-      icon: (
-        <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      )
-    },
-    {
-      id: 'gallery',
-      label: '갤러리',
-      icon: (
-        <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      )
-    }
-  ];
-
   const handleTabClick = (tabId) => {
     onTabChange(tabId);
     localStorage.setItem('silmongsil_active_tab', tabId);
@@ -38,36 +13,27 @@ const TopTabBar = ({ activeTab, onTabChange }) => {
   };
 
   return (
-    <div className="bg-white/90 backdrop-blur-xl border-b border-gray-200/30 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 md:px-12">
-        <div className="flex items-center justify-around md:justify-center md:gap-2">
-          {tabs.map((tab) => (
-            <motion.button
-              key={tab.id}
-              onClick={() => handleTabClick(tab.id)}
-              whileTap={{ scale: 0.95 }}
-              className={`relative flex items-center gap-2 md:gap-2.5 px-3 md:px-5 py-3.5 md:py-4 text-xs md:text-base font-semibold transition-colors ${
-                activeTab === tab.id
-                  ? 'text-indie-pink'
-                  : 'text-gray-400 hover:text-gray-600'
-              }`}
-            >
-              <span className={`hidden md:inline transition-transform ${activeTab === tab.id ? 'scale-110' : ''}`}>
-                {tab.icon}
-              </span>
-              <span>{tab.label}</span>
-
-              {/* Active indicator bar */}
-              {activeTab === tab.id && (
-                <motion.div
-                  layoutId="activeTabIndicator"
-                  className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-indie-pink to-soft-coral rounded-full"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-            </motion.button>
-          ))}
-        </div>
+    <div className="note-grid">
+      <div className="max-w-[1208px] mx-auto px-2 md:px-6">
+        <nav className="flex items-end gap-1.5 md:gap-2 px-2 md:px-[18px] pt-2 border-b-[1.5px] border-line">
+          {TABS.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => handleTabClick(tab.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`flex-1 md:flex-none md:w-[170px] font-jua text-[17px] md:text-[19px] rounded-t-xl transition-colors ${
+                  active
+                    ? 'h-[52px] bg-paper border-[1.5px] border-b-0 border-line -mb-[1.5px]'
+                    : `h-[46px] ${tab.color} hover:brightness-95`
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

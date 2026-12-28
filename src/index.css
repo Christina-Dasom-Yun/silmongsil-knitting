@@ -4,13 +4,82 @@
 
 @layer base {
   body {
-    @apply bg-warm-cream text-gray-800;
+    @apply bg-paper-ground text-ink;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
   }
 
-  /* 강조 텍스트용 Gowun Batang */
+  /* 예전 화면에서 쓰던 강조 글꼴 클래스 - 주아로 통일 */
   .font-gowun {
-    font-family: 'Gowun Batang', serif;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #8A3B43;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* 모눈 노트 배경 */
+  .note-grid {
+    background-color: #FBF0DE;
+    background-image:
+      linear-gradient(#F5E6D6 1px, transparent 1px),
+      linear-gradient(90deg, #F5E6D6 1px, transparent 1px);
+    background-size: 15px 15px;
+  }
+
+  /* 마스킹테이프 */
+  .tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    height: 22px;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(242, 163, 163, .75) 0 6px, rgba(248, 201, 200, .75) 6px 12px);
+  }
+
+  /* 손으로 그린 듯한 버튼 */
+  .btn-note {
+    @apply inline-flex items-center justify-center min-h-[44px] px-5 font-jua text-base text-ink bg-rose-light border-2 border-cocoa transition-colors hover:bg-rose disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-rose-light;
+    border-radius: 22px 18px 24px 16px;
+  }
+
+  .btn-plain {
+    @apply inline-flex items-center justify-center min-h-[44px] px-5 text-sm font-medium text-ink bg-paper border border-line-strong transition-colors hover:bg-paper-kraft;
+    border-radius: 20px 16px 22px 15px;
+  }
+
+  .chip {
+    @apply inline-flex items-center min-h-[44px] px-4 text-sm font-medium border border-line-strong bg-paper text-ink transition-colors hover:bg-paper-kraft;
+    border-radius: 20px 16px 22px 15px;
+  }
+
+  .chip[aria-pressed='true'] {
+    @apply bg-cocoa border-cocoa text-paper;
+  }
+
+  /* 형광펜 밑줄 탭 */
+  .marker-tab {
+    @apply font-jua min-h-[44px] px-1 text-xl text-ink-soft;
+  }
+
+  .marker-tab[aria-pressed='true'] {
+    @apply text-ink;
+    background: linear-gradient(transparent 58%, #F8C9C8 58% 82%, transparent 82%);
+  }
+
+  .field {
+    @apply w-full px-3.5 py-2.5 text-base text-ink bg-paper border border-line-strong placeholder:text-[#8A6858] focus:border-rose-ink;
+    min-height: 48px;
+    border-radius: 10px 8px 11px 7px;
+  }
+
+  .field-label {
+    @apply block text-sm font-semibold text-ink mb-1.5;
   }
 }
 

@@ -1,89 +1,40 @@
 import { motion } from 'framer-motion';
 
+// 손으로 그린 동그라미 체크박스
 const YarnCheckbox = ({ checked, onChange, label }) => {
   return (
-    <label className="flex items-center gap-3 cursor-pointer group">
-      <div className="relative flex-shrink-0">
-        <input
-          type="checkbox"
-          checked={checked}
-          onChange={onChange}
-          className="sr-only"
-        />
-
-        {/* 실타래 체크박스 - 통통 튀는 애니메이션 강화 */}
-        <motion.div
-          whileTap={{ scale: 0.85 }}
-          whileHover={{ scale: 1.1 }}
-          animate={{
-            scale: checked ? [1, 1.2, 1] : 1,
-          }}
-          transition={{
-            scale: {
-              type: "spring",
-              stiffness: 500,
-              damping: 15,
-              duration: 0.6
-            }
-          }}
-          className={`w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all ${
-            checked
-              ? 'bg-gradient-to-br from-indie-pink to-soft-coral border-indie-pink shadow-lg shadow-indie-pink/40'
-              : 'bg-white border-gray-300 group-hover:border-indie-pink/60 group-hover:shadow-md'
-          }`}
-        >
-          {/* 체크 시 실타래 아이콘 - 회전 애니메이션 추가 */}
-          <motion.div
-            initial={false}
-            animate={{
-              scale: checked ? 1 : 0,
-              rotate: checked ? [0, -15, 15, -10, 0] : -45,
-              opacity: checked ? 1 : 0
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 400,
-              damping: 12,
-              duration: 0.7
-            }}
-            className="text-white text-sm"
-          >
-            🧶
-          </motion.div>
-        </motion.div>
-
-        {/* 통통 튀는 효과 - 다중 레이어 */}
-        {checked && (
-          <>
-            <motion.div
-              key="ripple1"
-              initial={{ scale: 0, opacity: 1 }}
-              animate={{ scale: 2.5, opacity: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="absolute inset-0 rounded-full bg-indie-pink/40"
-            />
-            <motion.div
-              key="ripple2"
-              initial={{ scale: 0, opacity: 1 }}
-              animate={{ scale: 2, opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-              className="absolute inset-0 rounded-full bg-soft-coral/30"
-            />
-          </>
-        )}
-      </div>
-
-      {/* 라벨 - 체크 시 부드러운 강조 */}
-      <motion.span
-        animate={{
-          color: checked ? 'rgb(244 63 94)' : 'rgb(75 85 99)',
-          fontWeight: checked ? 600 : 400,
-        }}
-        transition={{ duration: 0.3 }}
-        className="text-sm"
+    <label className="relative flex-shrink-0 w-11 h-11 -mx-2 flex items-center justify-center cursor-pointer rounded-full hover:bg-rose-pale focus-within:outline focus-within:outline-2 focus-within:outline-rose-ink">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        aria-label={label}
+        className="sr-only"
+      />
+      <motion.svg
+        aria-hidden="true"
+        width="28"
+        height="28"
+        viewBox="0 0 26 26"
+        whileTap={{ scale: 0.85 }}
+        animate={{ scale: checked ? [1, 1.2, 1] : 1 }}
+        transition={{ duration: 0.35 }}
       >
-        {label}
-      </motion.span>
+        <path d="M13 3.2c6-.6 10 4 9.700 9.800S18.600 23 12.600 22.700 3 18 3.300 12.600 7.500 3.800 14.500 3.500" fill="none" stroke="#6D4C41" strokeWidth="1.7" strokeLinecap="round" />
+        {checked && (
+          <motion.path
+            d="M7.500 13.500l4 4.500L22 5.500"
+            fill="none"
+            stroke="#D9656B"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.25 }}
+          />
+        )}
+      </motion.svg>
     </label>
   );
 };

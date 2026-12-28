@@ -36,12 +36,21 @@ function App() {
   // Show user selection modal if no user is selected and members are loaded
   const showUserSelection = !userLoading && !currentUserId && !membersLoading && members.length > 0;
 
-  // Sort members: current user first, then others
-  const sortedMembers = [...members].sort((a, b) => {
-    if (a.id === currentUserId) return -1;
-    if (b.id === currentUserId) return 1;
-    return 0;
-  });
+  // 내 카드는 따로, 나머지 멤버는 원래 순서대로
+  const ownMember = members.find((m) => m.id === currentUserId);
+  const otherMembers = members.filter((m) => m.id !== currentUserId);
+
+  const renderMemberCard = (member) => (
+    <MemberCard
+      key={member.id}
+      member={member}
+      index={members.indexOf(member)}
+      onUpdate={updateMember}
+      currentUserId={currentUserId}
+      onUploadPhoto={uploadPhoto}
+      photos={photos}
+    />
+  );
 
   // Tab transition animation
   const tabVariants = {
@@ -62,39 +71,22 @@ function App() {
             exit="exit"
             transition={{ duration: 0.3 }}
           >
-            <main className="max-w-7xl mx-auto px-6 md:px-12 py-8">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3 font-gowun">
-                  실몽실 뜨케줄 🎨
-                </h2>
+            <h2 className="font-jua text-2xl md:text-[28px] mb-6">실몽실 뜨케줄</h2>
+            {membersLoading ? (
+              <p className="text-center py-12 text-ink-soft">멤버 정보를 불러오는 중...</p>
+            ) : members.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="mb-2">아직 등록된 멤버가 없습니다.</p>
+                <p className="text-sm text-ink-soft">Firebase Console에서 멤버를 추가해주세요.</p>
               </div>
-              {membersLoading ? (
-                <div className="text-center py-12">
-                  <p className="text-gray-500">멤버 정보를 불러오는 중...</p>
+            ) : (
+              <div className={ownMember ? 'grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-5 lg:gap-7 items-start' : ''}>
+                {ownMember && renderMemberCard(ownMember)}
+                <div className="grid md:grid-cols-2 gap-3.5 items-start">
+                  {otherMembers.map(renderMemberCard)}
                 </div>
-              ) : members.length === 0 ? (
-                <div className="text-center py-12">
-                  <p className="text-gray-500 mb-4">아직 등록된 멤버가 없습니다.</p>
-                  <p className="text-sm text-gray-400">
-                    Firebase Console에서 멤버를 추가해주세요.
-                  </p>
-                </div>
-              ) : (
-                <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
-                  {sortedMembers.map((member, index) => (
-                    <MemberCard
-                      key={member.id}
-                      member={member}
-                      index={index}
-                      onUpdate={updateMember}
-                      currentUserId={currentUserId}
-                      onUploadPhoto={uploadPhoto}
-                      photos={photos}
-                    />
-                  ))}
-                </div>
-              )}
-            </main>
+              </div>
+            )}
           </motion.div>
         );
 
@@ -156,7 +148,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-warm-cream">
+    <div className="min-h-screen note-grid text-ink">
       {/* Header - scrolls normally */}
       <Header />
 
@@ -165,14 +157,18 @@ function App() {
         <TopTabBar activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
 
-      {/* Tab Content */}
-      <AnimatePresence mode="wait">
-        {renderTabContent()}
-      </AnimatePresence>
+      {/* Tab Content - 노트 종이 */}
+      <div className="max-w-[1208px] mx-auto px-2 md:px-6">
+        <main className="min-h-[60vh] bg-paper border-x-[1.5px] border-b-[1.5px] border-line rounded-b-md shadow-[0_5px_16px_rgba(120,80,60,0.13)] px-4 md:px-[30px] pt-5 md:pt-7 pb-8 md:pb-10">
+          <AnimatePresence mode="wait">
+            {renderTabContent()}
+          </AnimatePresence>
+        </main>
+      </div>
 
       {/* Footer */}
-      <footer className="bg-light-beige py-8 text-center">
-        <p className="text-gray-600 text-sm">
+      <footer className="py-8 text-center">
+        <p className="text-ink-soft text-sm">
           실몽실 뜨개모임 © 2026 All rights reserved.
         </p>
       </footer>

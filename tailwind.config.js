@@ -13,6 +13,12 @@ export default {
         'warm-cream': '#FFF8E7',
         'soft-coral': '#FFD4D4',
         'dusty-rose': '#E8C4C4',
+        // 뜨개 노트 디자인
+        ink: { DEFAULT: '#5D4037', soft: '#75503F', dark: '#4E342E' },
+        paper: { DEFAULT: '#FFFDF8', kraft: '#FFF6EC', ground: '#FBF0DE' },
+        line: { DEFAULT: '#DCC3B0', soft: '#EBD5C3', strong: '#CDAE9B' },
+        rose: { pale: '#FDE6E3', light: '#F8C9C8', DEFAULT: '#F2A3A3', deep: '#D9656B', ink: '#8A3B43' },
+        cocoa: '#6D4C41',
       },
       borderRadius: {
         'xl': '1rem',
@@ -20,7 +26,8 @@ export default {
         '3xl': '2rem',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Pretendard', 'system-ui', 'sans-serif'],
+        jua: ['Jua', 'Pretendard', 'system-ui', 'sans-serif'],
       },
     },
   },
