@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import * as U from '../utils/calendarUtils';
 import { doodles } from '../utils/doodles';
+import { getPlanForMonth } from '../data/hamtteuPlans';
 import WishlistSidebar from './WishlistSidebar';
 import { Doodle, NoteModal } from './NoteUI';
 
@@ -42,6 +43,22 @@ const Progress = ({ pct, color }) => (
     <span className="block h-full" style={{ width: pct + '%', background: color }}></span>
   </span>
 );
+
+const PlanCard = ({ plan }) => {
+  const tok = getColorToken(plan.color);
+  return (
+    <div className="flex items-center gap-3.5 p-4 border-[1.5px] border-dashed border-line-strong" style={{ background: tok.card }}>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-baseline gap-2">
+          <span className="font-jua text-[19px] leading-snug min-w-0 break-words">{plan.title}</span>
+          <span className="text-[13px] font-semibold whitespace-nowrap text-ink-soft">계획</span>
+        </div>
+        <p className="text-[13px] text-ink-soft mt-1">{plan.months.join(', ')}월</p>
+      </div>
+      <Doodle src={tok.doodle} className="w-14 h-14" />
+    </div>
+  );
+};
 
 // ── Modals ──
 function RegisterModal({ initial, onSave, onClose, onDelete, members }) {
@@ -274,6 +291,9 @@ const HamtteuCalendar = ({ hamtteus, onAdd, onUpdate, onDelete, currentUserId, m
     }).sort((a, b) => U.parseDate(a.startDate) - U.parseDate(b.startDate));
   }, [filtered, grid]);
 
+  // 계획은 등록된 함뜨가 아니므로 필터를 걸면 숨김
+  const plan = statusFilter === 'all' && !onlyMine ? getPlanForMonth(cursor) : null;
+
   const detailItem = detailId ? list.find(h => h.id === detailId) : null;
   const editingItem = editingId ? list.find(h => h.id === editingId) : null;
   const dayItems = selectedDate ? U.getOnDate(filtered, selectedDate) : [];
@@ -377,13 +397,14 @@ const HamtteuCalendar = ({ hamtteus, onAdd, onUpdate, onDelete, currentUserId, m
           </div>
 
           {sidebarTab === 'monthly' ? (
-            monthList.length === 0 ? (
+            monthList.length === 0 && !plan ? (
               <div className="py-10 text-center">
                 <Doodle src={doodles.needles} className="w-16 h-16 mx-auto mb-3" />
                 <p className="text-ink-soft">표시할 함뜨가 없어요</p>
               </div>
             ) : (
               <div className="space-y-3.5">
+                {plan && <PlanCard plan={plan} />}
                 {monthList.map(h => {
                   const tok = getColorToken(h.color);
                   const status = U.getStatus(h, TODAY);
