@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import YarnCheckbox from './YarnCheckbox';
 import { Doodle, NoteModal, PhotoPicker, StitchCells, Tape } from './NoteUI';
 import { doodleAt, doodles } from '../utils/doodles';
-import { getBadge, getCompletedCount } from '../utils/badgeUtils';
+import { getCompletedCount } from '../utils/badgeUtils';
 
 const MemberCard = ({ member, index, onUpdate, currentUserId, onUploadPhoto, photos = [] }) => {
   const isOwnCard = currentUserId === member.id;
@@ -37,7 +37,6 @@ const MemberCard = ({ member, index, onUpdate, currentUserId, onUploadPhoto, pho
   const projects = normalizeProjects(member.projects).filter(p => p.title);
   const completedCount = getCompletedCount(member);
   const totalCount = projects.length;
-  const badge = getBadge(completedCount);
 
   // Focus input when editing
   useEffect(() => {
@@ -196,9 +195,9 @@ const MemberCard = ({ member, index, onUpdate, currentUserId, onUploadPhoto, pho
               <h3 className={`font-jua break-words min-w-0 ${isOwnCard ? 'text-[22px]' : 'text-[19px]'}`}>
                 {isOwnCard ? `${member.name}의 뜨개 노트` : member.name}
               </h3>
-              <span className="text-sm text-ink-soft whitespace-nowrap">
-                {badge.label}{totalCount > 0 && ` · ${completedCount}/${totalCount}`}
-              </span>
+              {totalCount > 0 && (
+                <span className="text-sm text-ink-soft whitespace-nowrap">{completedCount}/{totalCount}</span>
+              )}
             </div>
             {totalCount > 0
               ? <StitchCells done={completedCount} total={totalCount} />
