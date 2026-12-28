@@ -37,9 +37,6 @@ VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
-
-# Google Maps API Key (선택사항)
-VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 ```
 
 ## 4. Firestore 데이터베이스 설정
@@ -178,24 +175,7 @@ Firestore Console에서 수동으로 초기 데이터를 추가할 수 있습니
 }
 ```
 
-## 8. Google Maps API 설정 (선택사항)
-
-실제 지도 기능을 사용하려면:
-
-1. [Google Cloud Console](https://console.cloud.google.com/) 접속
-2. 프로젝트 생성 또는 선택
-3. "API 및 서비스" > "라이브러리"
-4. "Maps JavaScript API" 검색 및 활성화
-5. "사용자 인증 정보" > "사용자 인증 정보 만들기" > "API 키"
-6. API 키 복사하여 `.env` 파일에 추가
-
-```env
-VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
-```
-
-**주의**: API 키 제한을 설정하여 보안을 강화하세요!
-
-## 9. 개발 서버 실행
+## 8. 개발 서버 실행
 
 ```bash
 npm install
@@ -222,12 +202,6 @@ npm run dev
 - Storage가 활성화되어 있는지 확인
 - Storage 보안 규칙이 올바르게 설정되었는지 확인
 
-### Google Maps가 표시되지 않음
-
-- Google Maps API 키가 `.env`에 올바르게 설정되었는지 확인
-- Google Maps JavaScript API가 활성화되어 있는지 확인
-- API 키에 대한 제한이 너무 엄격하지 않은지 확인
-
 ## 보안 주의사항
 
 **중요**: 현재 설정은 테스트/개발용입니다!
@@ -243,4 +217,3 @@ npm run dev
 - [Firebase 문서](https://firebase.google.com/docs)
 - [Firestore 시작하기](https://firebase.google.com/docs/firestore/quickstart)
 - [Firebase Storage 가이드](https://firebase.google.com/docs/storage/web/start)
-- [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/overview)

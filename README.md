@@ -23,12 +23,7 @@
 - 진행률 바 시각화
 - 초기화 기능
 
-### 4. 지도 섹션 (Map Section)
-- 가고 싶은 장소 표시 (UI만 구현)
-- 핀 마커로 위치 표시
-- Google Maps API 연동 예정
-
-### 5. 아카이브 갤러리 (Archive Gallery)
+### 4. 아카이브 갤러리 (Archive Gallery)
 - 폴라로이드 스타일 사진 갤러리
 - 완성된 작품 전시
 - 사진 업로드 기능 (Supabase 연동 예정)
@@ -49,7 +44,6 @@
 - **Firebase**: 실시간 데이터베이스 및 스토리지
   - Firestore: 멤버, 장소 데이터 저장
   - Storage: 사진 업로드 및 저장
-- **Google Maps API**: 실제 지도 기능 (선택사항)
 
 ## 설치 및 실행
 
@@ -102,8 +96,6 @@ src/
 │   ├── Header.jsx                 # 헤더 컴포넌트
 │   ├── MemberCard.jsx             # 멤버 카드 (편집 기능 포함)
 │   ├── MeetingCounter.jsx         # 모임 횟수 카운터
-│   ├── MapSection.jsx             # Mock 지도 섹션
-│   ├── MapSectionWithGoogle.jsx   # Google Maps 연동 지도
 │   └── ArchiveGallery.jsx         # 사진 갤러리 (업로드 기능)
 ├── firebase/
 │   └── config.js                  # Firebase 설정
@@ -145,12 +137,6 @@ Firebase Console에서 직접 데이터를 추가하거나, 각 멤버 카드의
 2. 이름, 작품, 이벤트, 목표 입력
 3. "저장" 버튼 클릭
 
-### 장소 추가 (Google Maps 연동 시)
-1. "장소 추가하기" 버튼 클릭
-2. 지도에서 원하는 위치 클릭
-3. 장소 이름 입력
-4. "추가" 버튼 클릭
-
 ### 사진 업로드
 1. 갤러리 하단의 "사진 추가" 카드 클릭
 2. 업로드할 사진 선택
@@ -162,7 +148,6 @@ Firebase Console에서 직접 데이터를 추가하거나, 각 멤버 카드의
 - [x] Firebase Firestore 연동 (실시간 데이터 저장)
 - [x] Firebase Storage 연동 (사진 업로드)
 - [x] 멤버 카드 편집 기능
-- [x] Google Maps API 연동 (선택사항)
 - [x] 장소 추가/삭제 기능
 - [x] 사진 업로드/삭제 기능
 - [x] 실시간 데이터 동기화
