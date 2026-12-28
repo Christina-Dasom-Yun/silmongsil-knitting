@@ -17,13 +17,7 @@
   - 올해의 목표
 - 호버 시 부드러운 확대 및 회전 애니메이션
 
-### 3. 모임 횟수 카운터 (Meeting Counter)
-- 한 달 목표 모임 횟수 설정 (1-4회)
-- 실시간 카운터 증가 기능
-- 진행률 바 시각화
-- 초기화 기능
-
-### 4. 아카이브 갤러리 (Archive Gallery)
+### 3. 아카이브 갤러리 (Archive Gallery)
 - 폴라로이드 스타일 사진 갤러리
 - 완성된 작품 전시
 - 사진 업로드 기능 (Supabase 연동 예정)
@@ -95,15 +89,12 @@ src/
 ├── components/
 │   ├── Header.jsx                 # 헤더 컴포넌트
 │   ├── MemberCard.jsx             # 멤버 카드 (편집 기능 포함)
-│   ├── MeetingCounter.jsx         # 모임 횟수 카운터
 │   └── ArchiveGallery.jsx         # 사진 갤러리 (업로드 기능)
 ├── firebase/
 │   └── config.js                  # Firebase 설정
 ├── hooks/
 │   ├── useMembers.js              # 멤버 데이터 CRUD
 │   └── usePhotos.js               # 사진 업로드/삭제
-├── data/
-│   └── mockData.js                # Mock 데이터 (참고용)
 ├── App.jsx                        # 메인 앱 컴포넌트
 ├── index.css                      # Tailwind CSS 설정
 └── main.jsx                       # 엔트리 포인트
