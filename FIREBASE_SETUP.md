@@ -65,11 +65,6 @@ service cloud.firestore {
     match /photos/{photoId} {
       allow read, write: if true;
     }
-
-    // 모임 기록 컬렉션: 모두 읽기/쓰기 가능
-    match /meetings/{meetingId} {
-      allow read, write: if true;
-    }
   }
 }
 ```
@@ -124,16 +119,6 @@ service firebase.storage {
   "date": "string",           // 날짜 (YYYY.MM.DD)
   "imageUrl": "string",       // Firebase Storage URL
   "storagePath": "string",    // Storage 경로
-  "createdAt": "timestamp"    // 생성 시간
-}
-```
-
-### Meetings 컬렉션
-
-```javascript
-{
-  "date": "timestamp",        // 모임 날짜
-  "attendees": ["string"],    // 참석자 ID 배열 (members 컬렉션의 ID)
   "createdAt": "timestamp"    // 생성 시간
 }
 ```
