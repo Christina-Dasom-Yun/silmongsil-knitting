@@ -1,7 +1,7 @@
 const TABS = [
   { id: 'plans', label: '뜨케줄', color: 'bg-[#F8C9C8]' },
   { id: 'hamtteu', label: '함뜨', color: 'bg-[#EAD3B5]' },
-  { id: 'meetings', label: '모임', color: 'bg-[#C9DDE8]' },
+  { id: 'meetings', label: '일정', color: 'bg-[#C9DDE8]' },
   { id: 'gallery', label: '갤러리', color: 'bg-[#D5E0CB]' },
 ];
 
