@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Header from './components/Header';
 import MemberCard from './components/MemberCard';
 import HamtteuCalendar from './components/HamtteuCalendar';
+import MeetingCalendar from './components/MeetingCalendar';
 import ArchiveGallery from './components/ArchiveGallery';
 import UserSelectionModal from './components/UserSelectionModal';
 import TopTabBar from './components/TopTabBar';
@@ -10,6 +11,7 @@ import { useMembers } from './hooks/useMembers';
 import { usePhotos } from './hooks/usePhotos';
 import { useMemoryPhotos } from './hooks/useMemoryPhotos';
 import { useHamtteu } from './hooks/useHamtteu';
+import { useMeetings } from './hooks/useMeetings';
 import { useWishlist } from './hooks/useWishlist';
 import { useUser } from './contexts/UserContext';
 
@@ -19,6 +21,7 @@ function App() {
   const { photos, uploading, uploadPhoto, deletePhoto, updatePhoto } = usePhotos();
   const { memoryPhotos, uploading: memoryUploading, uploadMemoryPhoto, deleteMemoryPhoto } = useMemoryPhotos();
   const { hamtteus, addHamtteu, updateHamtteu, deleteHamtteu } = useHamtteu();
+  const { meetings, addMeeting, updateMeeting, deleteMeeting } = useMeetings();
   const { wishlist, addWish, updateWish, deleteWish, toggleLike } = useWishlist();
 
   // User context
@@ -29,7 +32,7 @@ function App() {
     const saved = localStorage.getItem('silmongsil_active_tab');
     const migrationMap = { records: 'plans', meeting: 'attendance' };
     const migrated = migrationMap[saved] || saved;
-    const validTabs = ['plans', 'hamtteu', 'gallery'];
+    const validTabs = ['plans', 'hamtteu', 'meetings', 'gallery'];
     return validTabs.includes(migrated) ? migrated : 'plans';
   });
 
@@ -112,6 +115,26 @@ function App() {
               onUpdateWish={updateWish}
               onDeleteWish={deleteWish}
               onToggleLike={toggleLike}
+            />
+          </motion.div>
+        );
+
+      case 'meetings':
+        return (
+          <motion.div
+            key="meetings"
+            variants={tabVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={{ duration: 0.3 }}
+          >
+            <MeetingCalendar
+              meetings={meetings}
+              onAdd={addMeeting}
+              onUpdate={updateMeeting}
+              onDelete={deleteMeeting}
+              currentUserId={currentUserId}
             />
           </motion.div>
         );

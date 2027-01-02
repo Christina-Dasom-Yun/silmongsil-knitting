@@ -3,7 +3,7 @@ import * as U from '../utils/calendarUtils';
 import { doodles } from '../utils/doodles';
 import { getPlanForMonth } from '../data/hamtteuPlans';
 import WishlistSidebar from './WishlistSidebar';
-import { Doodle, NoteModal } from './NoteUI';
+import { Doodle, MonthButton, NoteModal } from './NoteUI';
 
 const TODAY = new Date();
 
@@ -30,12 +30,6 @@ const StatusText = ({ status }) => (
 
 const FilterChip = ({ active, onClick, children }) => (
   <button onClick={onClick} aria-pressed={active} className="chip">{children}</button>
-);
-
-const MonthButton = ({ onClick, label, d }) => (
-  <button onClick={onClick} aria-label={label} className="w-11 h-11 inline-flex items-center justify-center rounded-full hover:bg-rose-pale">
-    <svg aria-hidden="true" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d={d} /></svg>
-  </button>
 );
 
 const Progress = ({ pct, color }) => (

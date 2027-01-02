@@ -21,6 +21,13 @@ export const CloseIcon = () => (
   </svg>
 );
 
+// 달력에서 달을 넘기는 버튼
+export const MonthButton = ({ onClick, label, d }) => (
+  <button onClick={onClick} aria-label={label} className="w-11 h-11 inline-flex items-center justify-center rounded-full hover:bg-rose-pale">
+    <svg aria-hidden="true" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d={d} /></svg>
+  </button>
+);
+
 // 도안 칸을 채우는 진행률
 export const StitchCells = ({ done, total }) => (
   <div role="img" aria-label={`${total}개 중 ${done}개 완성`} className="flex flex-wrap pl-px pt-px">
